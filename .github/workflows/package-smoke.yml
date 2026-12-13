@@ -132,7 +132,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
 
       # The artifact the CD produced rather than one packed here, so the thing under test is
       # what would be published, byte for byte.
@@ -195,12 +195,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
-
-      # The runner image also carries the .NET 11 SDK, and without a global.json it is the one
-      # that runs: its workloads target net11, and the projects here are net10.
-      - name: Use the .NET 10 SDK
-        run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+          dotnet-version: '11.x'
 
       # Not present on the runner by default, and without it WasmBuildNative has no Emscripten to
       # link with.
@@ -244,7 +239,7 @@ jobs:
         run: |
           set -euo pipefail
           dotnet publish -c Release -p:CesiumNativeVersion="$CESIUM_NATIVE_VERSION"
-          node bin/Release/net10.0/browser-wasm/AppBundle/main.mjs
+          node bin/Release/net11.0/publish/wwwroot/main.mjs
 
   # Builds an APK against the package and then opens it. `dotnet build` succeeding proves the
   # managed side compiled and says nothing about whether the native library travelled with it,
@@ -258,7 +253,7 @@ jobs:
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
 
       - name: Install the android workload
         run: dotnet workload install android
@@ -362,19 +357,22 @@ jobs:
   # says about ios-arm64 is indirect.
   ios:
     name: iossimulator-arm64
-    # macos-latest and not a pin, which is the opposite of what the other legs do. .NET for iOS
-    # refuses to build against an Xcode older than the one it was built for, and it moves fast:
-    # 26.5.10315 wants Xcode 26.6, while macos-14 ships 15.4 and the first attempt died on
-    # exactly that. A pin here would have to be bumped every time the workload advances, and
-    # falling behind stops the leg rather than degrading it.
-    runs-on: macos-latest
+    # The Xcode image rather than a macOS version. .NET for iOS refuses to build against an Xcode
+    # older than the one it was built for: 26.5.10315 wanted Xcode 26.6 while macos-14 shipped
+    # 15.4, and the first attempt died on exactly that. Every .NET 11 workload set carries iOS
+    # SDK 27.2, which wants Xcode 27, and macos-latest ships 26.6.
+    runs-on: xcode-27
 
     steps:
       - uses: actions/checkout@v6
 
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '10.x'
+          dotnet-version: '11.x'
+
+      # The image defaults to Xcode 27.1, and iOS SDK 27.2 refuses anything older than 27.2.
+      - name: Select Xcode 27.2
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
 
       # Printed because the failure it explains does not mention the runner. The error names the
       # Xcode the SDK wants and the one it found, and nothing says which image that was.
@@ -383,15 +381,10 @@ jobs:
           xcodebuild -version
           echo "image: $ImageOS"
 
-      # The runner image also carries the .NET 11 SDK, and without a global.json it is the one
-      # that runs: its workloads target net11, and the projects here are net10.
-      - name: Use the .NET 10 SDK
-        run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
-
-      # Pinned to a workload set: the newest one carries an iOS SDK that wants Xcode 27, and
-      # macos-latest ships 26.6. This set carries iOS SDK 26.5, which Xcode 26 builds.
+      # Pinned to a workload set: a new set can carry an iOS SDK that wants a newer Xcode than the
+      # runner has.
       - name: Install the ios workload
-        run: dotnet workload install ios --version 10.0.401
+        run: dotnet workload install ios --version 11.0.101
 
       - name: Fetch the package from this run
         if: inputs.cd-run-id == ''

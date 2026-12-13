@@ -25,7 +25,7 @@ jobs:
     uses: EvergineTeam/Evergine.Bindings/.github/workflows/binding-api-gate.yml@v1
     with:
       binding-project: "Evergine.Bindings.CesiumNative/Evergine.Bindings.CesiumNative.csproj"
-      dotnet-version: "10.x"
+      dotnet-version: "11.x"
       # Windows, same reason as CI and CD: on ubuntu the parse aborts and the surface it
       # measures is empty, which would read as a total removal on every pull request.
       runner-os: windows-latest

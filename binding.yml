@@ -5,7 +5,7 @@ toolbox: 1.25.0
 package:
   id: Evergine.Bindings.CesiumNative
   project: Evergine.Bindings.CesiumNative/Evergine.Bindings.CesiumNative.csproj
-  target-framework: net10.0
+  target-framework: net11.0
   # The generator's runtime, not the package's. Generate-NuGets-DotNet.ps1 never passes a
   # runtime to `dotnet build` or `dotnet pack`, so this reaches only the generator's publish
   # and cannot narrow what ships. It says win-x64 because cesium-native-api.h includes
