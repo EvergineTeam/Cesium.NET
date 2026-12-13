@@ -92,7 +92,7 @@ jobs:
               win-arm64)   echo windows-11-arm ;;
               linux-x64)   echo ubuntu-latest ;;
               linux-arm64) echo ubuntu-24.04-arm ;;
-              osx-arm64)   echo macos-14 ;;
+              osx-arm64)   echo macos-15 ;;
               *)           echo "" ;;
             esac
           }
