@@ -370,6 +370,10 @@ jobs:
         with:
           dotnet-version: '11.x'
 
+      # The image defaults to Xcode 27.1, and iOS SDK 27.2 refuses anything older than 27.2.
+      - name: Select Xcode 27.2
+        run: sudo xcode-select -s /Applications/Xcode_27.2.app
+
       # Printed because the failure it explains does not mention the runner. The error names the
       # Xcode the SDK wants and the one it found, and nothing says which image that was.
       - name: Show what Xcode this runner has
