@@ -239,7 +239,7 @@ jobs:
         run: |
           set -euo pipefail
           dotnet publish -c Release -p:CesiumNativeVersion="$CESIUM_NATIVE_VERSION"
-          node bin/Release/net11.0/browser-wasm/AppBundle/main.mjs
+          node bin/Release/net11.0/publish/wwwroot/main.mjs
 
   # Builds an APK against the package and then opens it. `dotnet build` succeeding proves the
   # managed side compiled and says nothing about whether the native library travelled with it,
