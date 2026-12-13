@@ -197,6 +197,11 @@ jobs:
         with:
           dotnet-version: '10.x'
 
+      # The runner image also carries the .NET 11 SDK, and without a global.json it is the one
+      # that runs: its workloads target net11, and the projects here are net10.
+      - name: Use the .NET 10 SDK
+        run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+
       # Not present on the runner by default, and without it WasmBuildNative has no Emscripten to
       # link with.
       - name: Install the wasm workload
@@ -378,8 +383,15 @@ jobs:
           xcodebuild -version
           echo "image: $ImageOS"
 
+      # The runner image also carries the .NET 11 SDK, and without a global.json it is the one
+      # that runs: its workloads target net11, and the projects here are net10.
+      - name: Use the .NET 10 SDK
+        run: dotnet new globaljson --sdk-version 10.0.100 --roll-forward latestFeature
+
+      # Pinned to a workload set: the newest one carries an iOS SDK that wants Xcode 27, and
+      # macos-latest ships 26.6. This set carries iOS SDK 26.5, which Xcode 26 builds.
       - name: Install the ios workload
-        run: dotnet workload install ios
+        run: dotnet workload install ios --version 10.0.401
 
       - name: Fetch the package from this run
         if: inputs.cd-run-id == ''
