@@ -25,8 +25,8 @@ jobs:
       generator-project: "CesiumGen/CesiumGen.csproj"
       generator-name: "CesiumGen"
       binding-project: "Evergine.Bindings.CesiumNative/Evergine.Bindings.CesiumNative.csproj"
-      target-framework: "net10.0"
-      dotnet-version: "10.x"
+      target-framework: "net11.0"
+      dotnet-version: "11.x"
       # Windows, because cesium-native-api.h includes <stdint.h> and <stddef.h> and libclang
       # cannot resolve those on ubuntu-latest, which is where this ran until now.
       #
@@ -45,7 +45,7 @@ jobs:
       runner-os: "windows-latest"
       runtime-identifier: "win-x64"
       build-configuration: "Release"
-      # Multi-targets net10.0-ios, so even the net10.0 build needs the iOS workload restored.
+      # Multi-targets net11.0-ios, so even the net11.0 build needs the iOS workload restored.
       restore-workloads: true
       nuget-artifacts: ${{ inputs.publish-artifacts || false }}
       revision: ${{ github.run_number }}
