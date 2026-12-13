@@ -45,5 +45,7 @@ jobs:
       runner-os: "windows-latest"
       runtime-identifier: "win-x64"
       build-configuration: "Release"
+      # Multi-targets net10.0-ios, so even the net10.0 build needs the iOS workload restored.
+      restore-workloads: true
       nuget-artifacts: ${{ inputs.publish-artifacts || false }}
       revision: ${{ github.run_number }}
