@@ -3,6 +3,11 @@
   <PropertyGroup>
     <TargetFramework>net11.0-ios</TargetFramework>
     <SupportedOSPlatformVersion>15.0</SupportedOSPlatformVersion>
+    <!--
+      The iOS 27 SDK refuses to build an app without a UIKit scene manifest (MT7199), because iOS 27
+      will not launch one. This app is built and its binary inspected, never launched.
+    -->
+    <ValidateSceneManifest>false</ValidateSceneManifest>
     <OutputType>Exe</OutputType>
     <Nullable>disable</Nullable>
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
