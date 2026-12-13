@@ -7,6 +7,9 @@ This binding is generated from the CesiumNativeC API header.
 [![CD](https://github.com/EvergineTeam/Cesium.NET/actions/workflows/CD.yml/badge.svg)](https://github.com/EvergineTeam/Cesium.NET/actions/workflows/CD.yml)
 [![Nuget](https://img.shields.io/nuget/v/Evergine.Bindings.CesiumNative?logo=nuget)](https://www.nuget.org/packages/Evergine.Bindings.CesiumNative)
 
+> Targets .NET 11 (`net11.0`). On .NET 10, stay on `Evergine.Bindings.CesiumNative` 2026.12.13.46, the last version built for it.
+> .NET 11 apps need iOS 15.0 or later (built with Xcode 27.2) and Android API 24 or later.
+
 ## Purpose
 
 Cesium Native is a set of C++ libraries for 3D geospatial applications. It provides:
